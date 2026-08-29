@@ -12,10 +12,10 @@
 // silently no-op on tap.
 
 import { fbAuth, onAuthStateChanged, signOut } from './firebase.js';
-import { S, isAdmin, loadVocabSets, ensureSeedVocabSets, loadProgress, loadUserProfile, saveUserProfile } from './data.js';
+import { S, isAdmin, loadVocabSets, ensureSeedVocabSets, syncVocabSets, loadProgress, loadUserProfile, saveUserProfile } from './data.js';
 import { navTo, showScreen, applyRoleUI, buildGameGrid } from './nav.js';
 import { toggleAuthMode, submitAuth, requestPasswordReset } from './auth.js';
-import { buildStars } from './utils.js';
+import { buildStars, toast } from './utils.js';
 import { enterQuest, questBackToApp, startQuiz, selectOpt, showCodex } from './quest.js';
 import { enterRecall, recallBackToApp, showStudy, navFocus, readThrough, startDrill, restartDrill, undoLast, showHint, nextPhrase } from './recall.js';
 import { enterWall, wallBackToApp, startGame } from './wall.js';
@@ -44,6 +44,16 @@ function togglePinyin() {
 
 function doLogout() {
   signOut(fbAuth);
+}
+
+function syncVocab() {
+  toast('Syncing vocab…');
+  syncVocabSets().then(function() {
+    buildGameGrid();
+    toast('✅ Vocab synced — students get the update next time they open a game');
+  }).catch(function() {
+    toast('❌ Sync failed — check your connection and try again');
+  });
 }
 
 function setChromeVisible(visible) {
@@ -116,6 +126,7 @@ Object.assign(window, {
   showScreen: showScreen,
   enterDashboard: enterDashboard,
   dashboardBackToApp: dashboardBackToApp,
+  syncVocab: syncVocab,
 
   // Quest
   enter_quest: enterQuest,

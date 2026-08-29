@@ -38,7 +38,7 @@ lives only in chat history — if it's not here, treat it as not tracked.
   - [ ] Admin can add a new `vocabSets/{setId}` (word list + optional sentences) from the UI, not by hand-editing `js/data.js`
   - [ ] New set becomes selectable/playable across all 5 games without further code changes
   - [ ] Existing `c4` set and all students' progress under it are unaffected
-- **Notes:** Right now `DEFAULT_VOCAB_SETS` in `js/data.js` is the only seed path, and there's no set-picker UI at all — every game hardcodes `SET_ID = 'c4'`. This is really two features (admin authoring UI + a set-picker for students); may be worth splitting once scoped.
+- **Notes:** Right now `DEFAULT_VOCAB_SETS` in `js/data.js` is the only seed path, and there's no set-picker UI at all — every game hardcodes `SET_ID = 'c4'`. This is really two features (admin authoring UI + a set-picker for students); may be worth splitting once scoped. F-017 solved the *pushing an edited set live* half of this — what's left is authoring without a code edit at all, plus supporting more than one set at a time.
 
 ### F-012 · Delete the legacy single-file games
 - **Status:** Backlog
@@ -120,3 +120,11 @@ lives only in chat history — if it's not here, treat it as not tracked.
   - [x] Self-grade buttons always visible alongside the mic (not just as an error fallback) since speech recognition support varies a lot by browser/device
   - [x] XP + high score ("best caught") + a session log entry once the round (all 10 words) completes, same pattern as the other games
 - **Notes:** Prototyped first as standalone `claw-machine-draft.html`. Two rounds of user feedback on the draft before building the real version: words were shown face-up in the pile (fixed to face-down, revealed only on catch) and the mic appeared to hang forever when speech recognition got no response (fixed with a 6s timeout that falls back to self-grade — this also surfaced that Claude artifacts sandbox microphone access entirely, so the mic itself could only be verified once deployed). Testing this one required real debugging, not just code review: `js/claw.js`'s `nextClawRound()` re-centers the claw after every catch, which broke an initial incremental-sweep test strategy that assumed continuous position tracking (caught only 6/10) — fixed by having every drop attempt independently re-establish position from the left clamp before moving to its target column.
+
+### F-017 · Weekly vocab update mechanism + 听写(十三)《寻路大挑战》 content
+- **Status:** Done — `syncVocabSets()` in `js/data.js`
+- **Acceptance:**
+  - [x] `c4`'s content replaced with this week's actual homework (10 words + 2 sentences, transcribed from a photo of the worksheet — see BACKLOG history for what F-011 still needs beyond this)
+  - [x] Admin-only "🔄 SYNC THIS WEEK'S VOCAB" button on the home screen force-writes `DEFAULT_VOCAB_SETS` to Firebase and reloads — unlike `ensureSeedVocabSets()`, which only ever writes once to an empty store
+  - [x] Existing progress under `c4` (already-earned XP, session history) is untouched — only the vocab content changes, not the set id or any student's saved data
+- **Notes:** This is *not* the no-code authoring UI F-011 originally asked for — updating the word list still means editing `DEFAULT_VOCAB_SETS` in code and pushing. What it solves is the other half: getting an already-edited set into the *live* database without needing separate Firebase console access, which is the part that would otherwise block every single week's homework update. F-011 is still open for the actual authoring-without-code-edits + multi-set-picker UI.
