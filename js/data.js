@@ -45,32 +45,32 @@ export function saveVocabSet(setId, data) {
 // syncVocabSets() below, e.g. when this week's homework changes.
 export var DEFAULT_VOCAB_SETS = {
   c4: {
-    label: '听写 (十三) · 寻路大挑战',
+    label: '听写 (十四)',
     vocab: [
-      { char: '养鱼和虾', py: 'yǎng yú hé xiā', en: 'raising fish and shrimp' },
-      { char: '一片森林', py: 'yī piàn sēn lín', en: 'a forest' },
-      { char: '走过木桥', py: 'zǒu guò mù qiáo', en: 'walk across a wooden bridge' },
-      { char: '沿着小路', py: 'yán zhe xiǎo lù', en: 'along the small path' },
-      { char: '去沙滩', py: 'qù shā tān', en: 'go to the beach' },
-      { char: '一棵大树', py: 'yī kē dà shù', en: 'a big tree' },
-      { char: '一张地图', py: 'yī zhāng dì tú', en: 'a map' },
-      { char: '请人指路', py: 'qǐng rén zhǐ lù', en: 'ask someone for directions' },
-      { char: '急忙回家', py: 'jí máng huí jiā', en: 'hurry home' },
-      { char: '非常漂亮', py: 'fēi cháng piào liang', en: 'very beautiful' }
+      { char: '真和假', py: 'zhēn hé jiǎ', en: 'true and false' },
+      { char: '快和慢', py: 'kuài hé màn', en: 'fast and slow' },
+      { char: '甜和苦', py: 'tián hé kǔ', en: 'sweet and bitter' },
+      { char: '圆圆的眼睛', py: 'yuán yuán de yǎn jing', en: 'round eyes' },
+      { char: '灰色的毛', py: 'huī sè de máo', en: 'grey fur' },
+      { char: '肚子饿', py: 'dù zi è', en: 'hungry' },
+      { char: '胖胖的身体', py: 'pàng pàng de shēn tǐ', en: 'a chubby body' },
+      { char: '短短的尾巴', py: 'duǎn duǎn de wěi ba', en: 'a short tail' },
+      { char: '咬了一口', py: 'yǎo le yī kǒu', en: 'took a bite' },
+      { char: '躺在床上', py: 'tǎng zài chuáng shàng', en: 'lying on the bed' }
     ],
     sentences: [
-      { chars: ['养', '鱼', '和', '虾'], py: ['yǎng', 'yú', 'hé', 'xiā'], en: 'raising fish and shrimp', full: '养鱼和虾' },
-      { chars: ['一', '片', '森', '林'], py: ['yī', 'piàn', 'sēn', 'lín'], en: 'a forest', full: '一片森林' },
-      { chars: ['走', '过', '木', '桥'], py: ['zǒu', 'guò', 'mù', 'qiáo'], en: 'walk across a wooden bridge', full: '走过木桥' },
-      { chars: ['沿', '着', '小', '路'], py: ['yán', 'zhe', 'xiǎo', 'lù'], en: 'along the small path', full: '沿着小路' },
-      { chars: ['去', '沙', '滩'], py: ['qù', 'shā', 'tān'], en: 'go to the beach', full: '去沙滩' },
-      { chars: ['一', '棵', '大', '树'], py: ['yī', 'kē', 'dà', 'shù'], en: 'a big tree', full: '一棵大树' },
-      { chars: ['一', '张', '地', '图'], py: ['yī', 'zhāng', 'dì', 'tú'], en: 'a map', full: '一张地图' },
-      { chars: ['请', '人', '指', '路'], py: ['qǐng', 'rén', 'zhǐ', 'lù'], en: 'ask someone for directions', full: '请人指路' },
-      { chars: ['急', '忙', '回', '家'], py: ['jí', 'máng', 'huí', 'jiā'], en: 'hurry home', full: '急忙回家' },
-      { chars: ['非', '常', '漂', '亮'], py: ['fēi', 'cháng', 'piào', 'liang'], en: 'very beautiful', full: '非常漂亮' },
-      { chars: ['虽', '然', '我', '们', '没', '有', '得', '到', '第', '一', '名', '但', '是', '仍', '然', '很', '开', '心'], py: ['suī', 'rán', 'wǒ', 'men', 'méi', 'yǒu', 'dé', 'dào', 'dì', 'yī', 'míng', 'dàn', 'shì', 'réng', 'rán', 'hěn', 'kāi', 'xīn'], en: "Although we didn't get first place, we were still very happy.", full: '虽然我们没有得到第一名，但是仍然很开心。' },
-      { chars: ['放', '学', '后', '我', '们', '一', '起', '讨', '论', '功', '课'], py: ['fàng', 'xué', 'hòu', 'wǒ', 'men', 'yī', 'qǐ', 'tǎo', 'lùn', 'gōng', 'kè'], en: 'After school, we discuss our homework together.', full: '放学后，我们一起讨论功课。' }
+      { chars: ['真', '和', '假'], py: ['zhēn', 'hé', 'jiǎ'], en: 'true and false', full: '真和假' },
+      { chars: ['快', '和', '慢'], py: ['kuài', 'hé', 'màn'], en: 'fast and slow', full: '快和慢' },
+      { chars: ['甜', '和', '苦'], py: ['tián', 'hé', 'kǔ'], en: 'sweet and bitter', full: '甜和苦' },
+      { chars: ['圆', '圆', '的', '眼', '睛'], py: ['yuán', 'yuán', 'de', 'yǎn', 'jing'], en: 'round eyes', full: '圆圆的眼睛' },
+      { chars: ['灰', '色', '的', '毛'], py: ['huī', 'sè', 'de', 'máo'], en: 'grey fur', full: '灰色的毛' },
+      { chars: ['肚', '子', '饿'], py: ['dù', 'zi', 'è'], en: 'hungry', full: '肚子饿' },
+      { chars: ['胖', '胖', '的', '身', '体'], py: ['pàng', 'pàng', 'de', 'shēn', 'tǐ'], en: 'a chubby body', full: '胖胖的身体' },
+      { chars: ['短', '短', '的', '尾', '巴'], py: ['duǎn', 'duǎn', 'de', 'wěi', 'ba'], en: 'a short tail', full: '短短的尾巴' },
+      { chars: ['咬', '了', '一', '口'], py: ['yǎo', 'le', 'yī', 'kǒu'], en: 'took a bite', full: '咬了一口' },
+      { chars: ['躺', '在', '床', '上'], py: ['tǎng', 'zài', 'chuáng', 'shàng'], en: 'lying on the bed', full: '躺在床上' },
+      { chars: ['哥', '哥', '可', '以', '去', '打', '扫', '客', '厅', '或', '者', '收', '拾', '房', '间'], py: ['gē', 'ge', 'kě', 'yǐ', 'qù', 'dǎ', 'sǎo', 'kè', 'tīng', 'huò', 'zhě', 'shōu', 'shi', 'fáng', 'jiān'], en: 'Older brother can go clean the living room or tidy up the room.', full: '哥哥可以去打扫客厅或者收拾房间。' },
+      { chars: ['兔', '子', '的', '耳', '朵', '长', '长', '的', '眼', '睛', '红', '红', '的'], py: ['tù', 'zi', 'de', 'ěr', 'duo', 'cháng', 'cháng', 'de', 'yǎn', 'jing', 'hóng', 'hóng', 'de'], en: "The rabbit's ears are long, and its eyes are red.", full: '兔子的耳朵长长的，眼睛红红的。' }
     ]
   }
 };
