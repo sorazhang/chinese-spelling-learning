@@ -40,7 +40,7 @@ export function applyRoleUI() {
   var isAdminRole = S.role === 'admin';
   document.getElementById('home-student').style.display = isAdminRole ? 'none' : 'block';
   document.getElementById('home-admin').style.display = isAdminRole ? 'block' : 'none';
-  document.getElementById('home-sub').textContent = isAdminRole ? 'TEACHER MODE' : 'CHOOSE A GAME';
+  document.getElementById('home-sub').textContent = isAdminRole ? 'TEACHER MODE' : '学习 · 好奇 · 成长';
   document.getElementById('who-badge').textContent = (S.user || S.email || '') + (isAdminRole ? ' · ADMIN' : '');
 }
 

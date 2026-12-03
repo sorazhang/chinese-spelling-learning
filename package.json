@@ -1,0 +1,9 @@
+{
+  "name": "chinese-spelling-learning",
+  "private": true,
+  "type": "module",
+  "description": "Static PWA + Vercel serverless functions in api/. No build step.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}

@@ -442,6 +442,13 @@ export var MATH_TOPICS = {
   }
 };
 
+export var MATH_TOPIC_LABELS = {
+  placeValue: 'Place value', addition: 'Addition', subtraction: 'Subtraction', timesTables: 'Times tables',
+  multiply: 'Multiplication', division: 'Division', money: 'Money', measurement: 'Measurement', time: 'Time',
+  fractionEquiv: 'Fractions', fractionAdd: 'Adding fractions', areaPerimeter: 'Area & perimeter',
+  pattern: 'Number patterns', wordProblem: 'Word problems'
+};
+
 // Weekday focus so the week has rhythm (and the child can guess what's coming):
 // one "warm-up" from times tables, one from today's focus, one mixed.
 // Index = Date.getDay() (0 = Sunday).

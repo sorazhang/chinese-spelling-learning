@@ -4,6 +4,7 @@
 
 import { S, loadDashboard, adminSaveProgressPath } from './data.js';
 import { liveStreak, todayKey } from './daily.js';
+import { MATH_TOPIC_LABELS } from './daily-content.js';
 import { esc, fmtDate } from './utils.js';
 import { navTo } from './nav.js';
 
@@ -48,6 +49,7 @@ export function renderDashboard() {
   }
 
   renderDailyDashboard();
+  renderBuddyDashboard();
 
   var allSessions = [];
   for (var uid2 in sessions) {
@@ -75,12 +77,7 @@ export function renderDashboard() {
 
 // ── 每日任务 habit view for parents ─────────────────────────────────────────
 var WD = ['日', '一', '二', '三', '四', '五', '六'];
-var TOPIC_NAMES = {
-  placeValue: 'place value', addition: 'addition', subtraction: 'subtraction', timesTables: 'times tables',
-  multiply: 'multiplication', division: 'division', money: 'money', measurement: 'measurement', time: 'time',
-  fractionEquiv: 'fractions', fractionAdd: 'adding fractions', areaPerimeter: 'area & perimeter',
-  pattern: 'number patterns', wordProblem: 'word problems'
-};
+var TOPIC_NAMES = MATH_TOPIC_LABELS;
 
 function shiftKey(k, n) {
   var p = k.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + n);
@@ -146,5 +143,34 @@ export function markRedeemed(uid, rid) {
     var recs = S.dashboard.progress[uid];
     if (recs && recs.daily_redeem && recs.daily_redeem[rid]) recs.daily_redeem[rid].status = 'done';
     renderDailyDashboard();
+  renderBuddyDashboard();
   });
+}
+
+// ── what the child asked 小星 — a window into their curiosity ───────────────
+function renderBuddyDashboard() {
+  var el = document.getElementById('dash-buddy');
+  if (!el) return;
+  var users = S.dashboard.users || {};
+  var progress = S.dashboard.progress || {};
+  var html = '';
+  for (var uid in progress) {
+    var recs = progress[uid] || {};
+    var qs = [];
+    for (var key in recs) {
+      if (key.indexOf('buddy_') !== 0) continue;
+      var log = recs[key] || {};
+      for (var id in log) if (log[id] && log[id].r === 'u') qs.push(log[id]);
+    }
+    if (!qs.length) continue;
+    qs.sort(function(a, b) { return b.ts - a.ts; });
+    var profile = users[uid] || {};
+    var name = profile.displayName || profile.email || uid.slice(0, 6);
+    html += '<div class="dd-card"><div class="dd-top"><span>' + esc(name) + '</span><span class="dd-nums">💬 ' + qs.length + ' 个问题</span></div>';
+    for (var i = 0; i < Math.min(12, qs.length); i++) {
+      html += '<div class="db-q"><span>' + esc(qs[i].t.length > 90 ? qs[i].t.slice(0, 90) + '…' : qs[i].t) + '</span><span class="db-ts">' + fmtDate(qs[i].ts) + '</span></div>';
+    }
+    html += '</div>';
+  }
+  el.innerHTML = html || '<div class="session-row"><span>还没有人问过小星问题。</span></div>';
 }

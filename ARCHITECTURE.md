@@ -27,9 +27,13 @@ js/
   nav.js               -- view routing, role-based UI toggling (applyRoleUI), game grid
   quest.js             -- 汉字 QUEST game (reference implementation — copy this pattern for the rest)
   daily.js             -- 每日任务 Daily Mission: daily Science/Maths/华语 Q&A habit, streaks, stars, reward shop (§12)
+  buddy.js             -- 小星 AI learning buddy: chat UI, child profile sent to api/buddy.js (§13)
   daily-content.js     -- Daily Mission question banks, maths generators, rewards, badges (pure data, no DOM)
   dashboard.js          -- admin view: student XP + daily-habit block + session history
   app.js               -- ENTRY POINT / composition root (see §3)
+api/grade.js           -- Vercel function: AI grading proxy (§7)
+api/buddy.js           -- Vercel function: 小星 chat via the Anthropic SDK; checks the Firebase ID token (§13)
+package.json           -- only for the api/ functions' dependency (@anthropic-ai/sdk); the site itself has no build
 database.rules.json    -- Firebase Realtime Database security rules (source of truth, paste into console)
 test/
   stub-firebase.js      -- fake window.firebase injected into a page (no real project needed)
@@ -67,7 +71,7 @@ be attached to `window`. `app.js` is the only file that does this, via one
 it after adding any feature with new inline handlers:
 
 ```bash
-grep -oE 'on(click|change|error|input|mouseup|touchend)="[^"]*"' index.html js/*.js \
+grep -oE 'on(click|change|error|input|mouseup|touchend|keydown)="[^"]*"' index.html js/*.js \
   | sed -E 's/^[^:]*:on[a-z]+="//' | sed 's/"$//' \
   | grep -oE '[a-zA-Z_][a-zA-Z0-9_]*\(' | tr -d '(' | sort -u \
   > /tmp/needed.txt
@@ -257,6 +261,32 @@ otherwise undo the other's change. Dates are the device's local date.
 
 Content lives in `js/daily-content.js`. Bank question ids are stored in the
 review queue, so never renumber or reuse one — append new ids instead.
+
+## 13. 小星 — the AI learning buddy
+
+A chat companion (`js/buddy.js` → `api/buddy.js`) reached from the pink card
+on the student home, from 「🤖 问问小星」 after every Daily Mission answer, and
+from the wonder question. It also writes a one-line personalised cheer on
+the Daily Mission celebration screen.
+
+- **Personal, not generic**: every request carries a small profile built
+  client-side from the child's own data (streak, today's wrong answers, weak
+  maths topics, this week's 听写 words, questions asked on earlier days).
+  The server wraps it in a `<child_profile>` block placed *after* the fixed
+  system prompt, so the fixed part stays prompt-cacheable.
+- **Teaching style + child safety live in the server's system prompt**
+  (`BUDDY_SYSTEM`): guide with hints rather than hand over homework answers,
+  Singapore P3 methods (model drawing, number bonds), short replies, no
+  personal-data collection, and "tell a trusted adult" for anything worrying.
+- **Model**: Anthropic SDK, `claude-opus-5-5` at low effort, with server-side
+  refusal fallbacks enabled. A refusal returns a friendly redirect.
+- **Auth**: unlike `api/grade.js`, the endpoint requires a valid Firebase ID
+  token, checked with Firebase Auth's public `accounts:lookup` REST call, so
+  only signed-in app users can spend API credit through it.
+- **Storage**: `progress/{uid}/buddy_<YYYY-MM-DD>/{msgId} = {r:'u'|'a', t, ts}`,
+  one path per message. The parent dashboard lists the child's questions.
+- Needs the same `ANTHROPIC_API_KEY` Vercel env var as §7/§9; without it the
+  chat shows a gentle "小星 can't connect" message and nothing else breaks.
 
 ---
 

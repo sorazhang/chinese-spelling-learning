@@ -142,3 +142,14 @@ lives only in chat history — if it's not here, treat it as not tracked.
   - [x] No `database.rules.json` change needed — everything lives under the existing `progress/{uid}` subtree
 - **Notes:** To add questions, append to `SCIENCE`/`CHINESE`/`WONDERS` with NEW ids (never reuse an id — they're keys in the review queue). To change rewards or their star prices, edit `REWARDS`. Possible follow-ups: parent-editable rewards from the UI, a P4 content bank once the school year rolls over.
 
+### F-019 · 小星 — AI learning buddy (个人成长 AI 学习伙伴)
+- **Status:** Done — `js/buddy.js` + `api/buddy.js`
+- **Acceptance:**
+  - [x] Chat with 小星 from the home screen; quick-start chips (science secret, maths quiz, 听写 review, today's wrong questions); optional voice input
+  - [x] 「问问小星」 after every Daily Mission answer and on the wonder question opens the chat with that question already asked
+  - [x] Replies are personalised from the child's own data and follow a guide-don't-tell teaching style with child-safety rules
+  - [x] Personalised cheer on the daily celebration screen
+  - [x] Parent dashboard shows what the child asked
+  - [x] Endpoint only serves signed-in users (Firebase ID token check); degrades gracefully when the AI is unreachable
+- **Notes:** Needs `ANTHROPIC_API_KEY` in Vercel (same as AI grading). Ideas: weekly AI-written growth report for parents; 小星 suggesting which game to play based on weak words; reading 小星's replies aloud.
+

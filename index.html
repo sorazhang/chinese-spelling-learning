@@ -38,6 +38,7 @@
 
   <div id="home-student">
     <div id="daily-entry" class="daily-entry" onclick="enterDaily()"></div>
+    <div id="buddy-entry" class="buddy-entry" onclick="openBuddy()"></div>
     <div class="sub" style="margin:4px 0 12px">VOCAB GAMES</div>
     <div class="game-grid" id="game-grid"></div>
     <button class="fly-btn" onclick="navTo('space-hub');enterSpaceHub()">🚀 OR FLY THERE INSTEAD</button>
@@ -579,6 +580,7 @@
       <div class="dw-ans"><div class="dw-lbl">原来是这样</div><div id="dw-a"></div></div>
       <div class="dw-ans dw-talk"><div class="dw-lbl">👨‍👩‍👦 和爸爸妈妈聊一聊</div><div id="dw-talk"></div></div>
       <button class="btn-primary" id="dw-done" onclick="finishWonder()">✅ 我们聊过了！+2⭐</button>
+      <button class="btn-secondary" onclick="wonderAskBuddy()" style="margin-bottom:12px">🤖 还想知道更多？问问小星</button>
       <div id="dw-done-note" class="daily-today-note" style="display:none">今天已经完成啦，明天还有新问题！</div>
     </div>
   </div>
@@ -605,6 +607,22 @@
 
 </div>
 
+<!-- AI BUDDY 小星 -->
+<div id="view-buddy" class="view">
+  <div class="back-btn" onclick="buddyBack()">
+    <span class="back-arrow">←</span>
+    <span class="back-label" style="color:#ff44aa">🤖 小星 · AI 学习伙伴</span>
+  </div>
+  <div id="buddy-log" class="buddy-log"></div>
+  <div id="buddy-chips" class="buddy-chips"></div>
+  <div class="buddy-bar">
+    <button id="buddy-mic" class="buddy-mic" onclick="buddyMic()" title="说话">🎤</button>
+    <textarea id="buddy-input" rows="1" maxlength="500" placeholder="问小星任何问题…" onkeydown="buddyKey(event)"></textarea>
+    <button class="buddy-send" onclick="buddySubmit()">发送</button>
+  </div>
+  <div class="buddy-note">小星是 AI，有时也会出错。重要的事情要问爸爸妈妈或老师哦。</div>
+</div>
+
 <!-- DASHBOARD (admin) -->
 <div id="view-dashboard" class="view">
   <div class="back-btn" onclick="dashboardBackToApp()">
@@ -614,6 +632,8 @@
   <div id="dash-list"></div>
   <div class="sub" style="text-align:left;letter-spacing:2px;margin:18px 0 8px">每日任务 DAILY HABIT</div>
   <div id="dash-daily"></div>
+  <div class="sub" style="text-align:left;letter-spacing:2px;margin:18px 0 8px">问小星的问题 AI BUDDY</div>
+  <div id="dash-buddy"></div>
   <div class="sub" style="text-align:left;letter-spacing:2px;margin:18px 0 8px">RECENT SESSIONS</div>
   <div id="dash-sessions"></div>
 </div>

@@ -34,8 +34,9 @@ import { esc, shuffle, toast, spawnFloater } from './utils.js';
 import { navTo } from './nav.js';
 import {
   SCIENCE, CHINESE, WONDERS, MATH_TOPICS, MATH_FOCUS,
-  REWARDS, BADGES, TREE_STAGES
+  REWARDS, BADGES, TREE_STAGES, MATH_TOPIC_LABELS
 } from './daily-content.js';
+import { openBuddy, buddyCheer } from './buddy.js';
 
 var N_PER_SUBJECT = 3;
 var REVIEW_GAPS = [1, 3, 7, 14]; // days until a reviewed item comes back, per box
@@ -48,12 +49,7 @@ export var SUBJECTS = [
   { id: 'chi', icon: '📝', name: '华语', en: 'CHINESE', color: '#ffa500', lang: 'zh-CN' }
 ];
 var WEEKDAY_ZH = ['日', '一', '二', '三', '四', '五', '六'];
-var MATH_TOPIC_NAMES = {
-  placeValue: 'Place value', addition: 'Addition', subtraction: 'Subtraction', timesTables: 'Times tables',
-  multiply: 'Multiplication', division: 'Division', money: 'Money', measurement: 'Measurement', time: 'Time',
-  fractionEquiv: 'Fractions', fractionAdd: 'Fractions', areaPerimeter: 'Area & perimeter',
-  pattern: 'Number patterns', wordProblem: 'Word problems'
-};
+var MATH_TOPIC_NAMES = MATH_TOPIC_LABELS;
 
 // ── dates (local time — "today" is the child's today, not UTC's) ──────────
 function keyOf(d) {
@@ -82,6 +78,7 @@ export function getMeta() {
 function saveMeta(m) { return saveProgressRecord('daily', 'meta', clean(m)); }
 
 function getDay(k) { return S.progress['daily_' + (k || todayKey())] || null; }
+export function getTodayRecord() { return getDay(); }
 function saveDay(day) { return saveProgressRecord('daily', day.date, clean(day)); }
 
 // Current streak as the child should see it right now: still alive if the
@@ -428,8 +425,9 @@ export function answerDaily(choice) {
     '<div class="fb-title">' + (ok ? pick(PRAISE) + ' +' + STAR_CORRECT + '⭐' : '差一点！正确答案是 ' + 'ABCD'[q.a]) + '</div>' +
     '<div class="fb-why">💡 ' + esc(q.why) + '</div>' +
     (!ok && q.qid ? '<div class="fb-again">🔁 这题明天会再出现，到时候一定能答对！</div>' : '') +
-    '<button class="btn-primary dq-next" onclick="nextDaily()">' + nextLabel + '</button>';
-  lastResult = { last: last, completedNow: justCompleted, badges: newBadges, freezeUsed: freezeUsed };
+    '<div class="dq-actions"><button class="dq-ask" onclick="askBuddyAboutQ()">🤖 问问小星' + (ok ? '' : '为什么') + '</button>' +
+    '<button class="btn-primary dq-next" onclick="nextDaily()">' + nextLabel + '</button></div>';
+  lastResult = { last: last, completedNow: justCompleted, badges: newBadges, freezeUsed: freezeUsed, q: q, choice: choice, ok: ok, subj: cur.subj };
   justCompleted = false;
 }
 
@@ -437,6 +435,19 @@ var PRAISE = ['答对了！', '太棒了！', '真聪明！', 'Excellent!', '好
 function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 var justCompleted = false;
 var lastResult = null;
+
+// Opens 小星 with the question just answered — the buddy explains it in a
+// new way and checks understanding, instead of the child just moving on.
+export function askBuddyAboutQ() {
+  if (!lastResult || !lastResult.q) return;
+  stopSpeaking();
+  var q = lastResult.q, info = subjectInfo(lastResult.subj);
+  var text = '我在做' + info.name + '题：「' + q.q + '」\n选项：' + q.o.join(' / ') + '\n' +
+    (lastResult.ok
+      ? '我选了「' + q.o[q.a] + '」，答对了！可以再多讲一点吗？'
+      : '我选了「' + q.o[lastResult.choice] + '」，可是正确答案是「' + q.o[q.a] + '」。为什么呢？');
+  openBuddy(text, 'daily');
+}
 
 export function nextDaily() {
   stopSpeaking();
@@ -497,9 +508,16 @@ function renderCelebrate(res) {
     html += '<div class="cel-badge"><span>' + res.badges[b].icon + '</span><div><b>新徽章！</b><br>' + esc(res.badges[b].name) + '</div></div>';
   }
   if (!day.wonder) html += '<div class="cel-note">💡 别忘了今天的好奇心问题，和爸爸妈妈聊一聊还有 +' + STAR_WONDER + '⭐</div>';
+  html += '<div class="cel-cheer" id="cel-cheer" style="display:none"><div class="bb-av">🤖</div><div class="cel-cheer-text" id="cel-cheer-text"></div></div>';
   html += '<button class="btn-primary" onclick="dailyHome()">回到任务页</button>' +
     '<button class="btn-secondary" onclick="openShop()">🎁 去奖励商店</button>';
   document.getElementById('daily-celebrate-body').innerHTML = html;
+  buddyCheer().then(function(text) {
+    var box = document.getElementById('cel-cheer');
+    if (!text || !box) return;
+    document.getElementById('cel-cheer-text').textContent = '小星说：' + text;
+    box.style.display = 'flex';
+  });
   for (var k = 0; k < 6; k++) setTimeout(function() { spawnFloater(pick(['⭐', '🎉', '✨', '🌟'])); }, k * 180);
 }
 
@@ -533,6 +551,12 @@ export function openWonder() {
   document.getElementById('dw-done').style.display = day.wonder ? 'none' : 'block';
   document.getElementById('dw-done-note').style.display = day.wonder ? 'block' : 'none';
   showDailyScreen('daily-wonder');
+}
+
+export function wonderAskBuddy() {
+  var day = ensureToday();
+  var w = todaysWonder(getMeta(), day);
+  openBuddy('我想多知道一点：' + w.q, 'daily');
 }
 
 export function revealWonder() {

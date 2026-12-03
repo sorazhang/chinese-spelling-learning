@@ -36,8 +36,10 @@ import {
 import { enterDashboard, dashboardBackToApp, markRedeemed } from './dashboard.js';
 import {
   enterDaily, dailyBackToApp, dailyHome, startSubject, answerDaily, nextDaily,
-  openWonder, revealWonder, finishWonder, openShop, redeemReward, speakDaily, refreshDailyEntry
+  openWonder, revealWonder, finishWonder, openShop, redeemReward, speakDaily, refreshDailyEntry,
+  askBuddyAboutQ, wonderAskBuddy
 } from './daily.js';
+import { openBuddy, buddyBack, buddyChip, buddySubmit, buddyKey, buddyMic, refreshBuddyEntry } from './buddy.js';
 
 function togglePinyin() {
   S.pinyinOn = !S.pinyinOn;
@@ -96,6 +98,7 @@ function onSignedIn(user) {
   }).then(function() {
     buildGameGrid();
     refreshDailyEntry();
+    refreshBuddyEntry();
     applyRoleUI();
     navTo('home');
   });
@@ -147,6 +150,16 @@ Object.assign(window, {
   openShop: openShop,
   redeemReward: redeemReward,
   speakDaily: speakDaily,
+  askBuddyAboutQ: askBuddyAboutQ,
+  wonderAskBuddy: wonderAskBuddy,
+
+  // AI buddy 小星
+  openBuddy: function() { openBuddy(); }, // inline onclick passes no args; keep seed/from out of it
+  buddyBack: buddyBack,
+  buddyChip: buddyChip,
+  buddySubmit: buddySubmit,
+  buddyKey: buddyKey,
+  buddyMic: buddyMic,
 
   // Quest
   enter_quest: enterQuest,

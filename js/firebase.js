@@ -52,3 +52,8 @@ export function signOut(auth) { return auth.signOut(); }
 export function onAuthStateChanged(auth, cb) { return auth.onAuthStateChanged(cb); }
 export function sendPasswordResetEmail(auth, email) { return auth.sendPasswordResetEmail(email); }
 export function updateProfile(user, data) { return user.updateProfile(data); }
+// Proves to our own serverless functions (api/buddy.js) who is calling.
+export function getIdToken() {
+  var u = fbAuth.currentUser;
+  return u && u.getIdToken ? u.getIdToken() : Promise.resolve(null);
+}

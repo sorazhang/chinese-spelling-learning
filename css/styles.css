@@ -437,3 +437,39 @@ body{min-height:100vh;background:radial-gradient(ellipse at 25% 15%,#0b1d30,#050
 .dd-meta{font-size:11px;color:#8aa6b8;margin-top:6px;line-height:1.6}
 .dd-redeem{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#cce0ee;padding:6px 0;border-top:1px solid rgba(255,255,255,.05)}
 .dd-redeem button{padding:4px 10px;border-radius:8px;border:1px solid #00ff88;background:rgba(0,255,136,.1);color:#00ff88;font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap}
+
+/* ── 小星 AI buddy ── */
+.buddy-entry{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:-6px 0 18px;border-radius:18px;cursor:pointer;background:linear-gradient(135deg,rgba(255,68,170,.12),rgba(136,68,255,.1));border:1.5px solid rgba(255,68,170,.5)}
+.buddy-entry:active{transform:scale(.98)}
+.be-avatar{font-size:34px;line-height:1}
+.be-main{flex:1;min-width:0}
+.be-title{font-size:15px;font-weight:700;color:#ff88cc}
+.be-sub{font-size:13px;color:#cce0ee;margin-top:3px}
+.be-go{font-size:22px}
+.buddy-log{display:flex;flex-direction:column;gap:12px;padding-bottom:8px}
+.bb-row{display:flex;gap:8px;align-items:flex-end;animation:slideIn .3s ease}
+.bb-me{justify-content:flex-end}
+.bb-av{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:rgba(255,68,170,.15);border:1px solid rgba(255,68,170,.4);display:flex;align-items:center;justify-content:center;font-size:17px}
+.bb-bubble{max-width:82%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.6;word-break:break-word}
+.bb-star .bb-bubble{background:rgba(255,255,255,.05);border:1px solid rgba(255,68,170,.3);color:#eef4f8;border-bottom-left-radius:6px}
+.bb-me .bb-bubble{background:rgba(0,245,255,.12);border:1px solid rgba(0,245,255,.35);color:#e8fbff;border-bottom-right-radius:6px}
+.bb-typing{display:flex;gap:5px;padding:14px 16px}
+.bb-typing span{width:7px;height:7px;border-radius:50%;background:#ff88cc;animation:tw 1s ease-in-out infinite}
+.bb-typing span:nth-child(2){animation-delay:.2s}
+.bb-typing span:nth-child(3){animation-delay:.4s}
+.buddy-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.bb-chip{padding:9px 12px;border-radius:16px;border:1px solid rgba(255,68,170,.4);background:rgba(255,68,170,.07);color:#ffc2e2;font-size:13px;cursor:pointer;font-family:inherit}
+.buddy-bar{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;padding:12px 0 6px;background:linear-gradient(transparent,#050912 30%)}
+#buddy-input{flex:1;min-width:0;resize:none;padding:11px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font-size:16px;font-family:inherit;line-height:1.4;max-height:120px}
+#buddy-input:focus{outline:none;border-color:#ff88cc}
+.buddy-send{padding:11px 16px;border-radius:18px;border:1.5px solid #ff44aa;background:rgba(255,68,170,.15);color:#ff88cc;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.buddy-mic{width:44px;height:44px;flex-shrink:0;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);font-size:18px;cursor:pointer}
+.buddy-mic.listening{border-color:#ff4466;background:rgba(255,68,102,.2);animation:pulseGold 1s infinite}
+.buddy-note{font-size:11px;color:#44667a;text-align:center;margin-top:6px}
+.dq-actions{display:flex;gap:8px;margin-top:14px}
+.dq-actions .dq-next{margin:0;flex:1.4}
+.dq-ask{flex:1;padding:12px 8px;border-radius:14px;border:1.5px solid rgba(255,68,170,.55);background:rgba(255,68,170,.08);color:#ff88cc;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.cel-cheer{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px 14px;border-radius:16px;background:rgba(255,68,170,.07);border:1px solid rgba(255,68,170,.35);margin-bottom:14px;animation:slideIn .4s ease}
+.cel-cheer-text{font-size:14px;line-height:1.6;color:#ffe0f0}
+.db-q{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#cce0ee;padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}
+.db-ts{color:#44667a;white-space:nowrap;font-size:10px}

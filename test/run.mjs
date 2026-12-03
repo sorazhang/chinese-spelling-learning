@@ -343,6 +343,53 @@ async function main() {
   await studentPage.click('#daily-home .back-btn');
   await studentPage.waitForSelector('#view-home.active');
 
+  console.log('\n[9c] Student chats with 小星 (AI buddy) — first with the AI endpoint down, then with it mocked');
+  await studentPage.click('#buddy-entry');
+  await studentPage.waitForSelector('#view-buddy.active');
+  assert((await studentPage.textContent('#buddy-log')).indexOf('小星') !== -1, 'buddy opens with a personal greeting');
+  await studentPage.fill('#buddy-input', '为什么天空是蓝色的？');
+  await studentPage.click('.buddy-send');
+  await studentPage.waitForFunction(function() { return document.getElementById('buddy-log').textContent.indexOf('连不上网络') !== -1; }, { timeout: 5000 });
+  assert(true, 'with /api/buddy unavailable, the chat shows a gentle offline message instead of breaking');
+
+  var buddyRequests = [];
+  await studentPage.route('**/api/buddy', function(route) {
+    var body = JSON.parse(route.request().postData());
+    buddyRequests.push(body);
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ text: '好问题！阳光里蓝色的光最容易被空气散射开 🌤️ 你猜日落时为什么是橙色的？' }) });
+  });
+  await studentPage.fill('#buddy-input', '再说一次好吗？');
+  await studentPage.click('.buddy-send');
+  await studentPage.waitForFunction(function() { return document.getElementById('buddy-log').textContent.indexOf('散射') !== -1; }, { timeout: 5000 });
+  var br = buddyRequests[0];
+  assert(br.mode === 'chat' && br.messages[br.messages.length - 1].text === '再说一次好吗？' && br.messages[0].text === '为什么天空是蓝色的？', 'request carries the whole conversation so far, ending with the child\'s message');
+  assert(br.profile && br.profile.streak === 1 && br.profile.vocab.length === 10 && br.profile.todayStatus.indexOf('all 3') !== -1, 'request carries the child\'s profile (streak, this week\'s vocab, today\'s mission)');
+  assert(Array.isArray(br.profile.wrongToday), 'profile includes today\'s wrong answers for personalised help');
+  var buddyKeys = Object.keys(store.progress['owen-uid']).filter(function(k) { return k.indexOf('buddy_') === 0; });
+  var buddyMsgs = buddyKeys.length ? Object.values(store.progress['owen-uid'][buddyKeys[0]]) : [];
+  assert(buddyMsgs.filter(function(m) { return m.r === 'u'; }).length === 2 && buddyMsgs.filter(function(m) { return m.r === 'a'; }).length === 1, 'both child questions + 1 buddy reply saved under progress/owen-uid/buddy_<date> (offline note not saved)');
+
+  // "问问小星" from a daily question carries that question in
+  await studentPage.click('#view-buddy .back-btn');
+  await studentPage.waitForSelector('#view-home.active');
+  await studentPage.click('#daily-entry');
+  await studentPage.waitForSelector('#daily-home.active');
+  await studentPage.click('#daily-missions .mission-card:has-text("数学")');
+  await studentPage.waitForSelector('#daily-review.active');
+  assert((await studentPage.locator('#daily-review .rv-item').count()) === 3, 'tapping a finished subject shows today\'s review with explanations');
+  await studentPage.click('#daily-review .back-btn');
+  await studentPage.waitForSelector('#daily-home.active');
+  await studentPage.click('#daily-missions .wonder-card');
+  await studentPage.click('#daily-wonder >> text=问问小星');
+  await studentPage.waitForSelector('#view-buddy.active');
+  await studentPage.waitForFunction(function() { return document.querySelectorAll('#buddy-log .bb-me').length >= 3; }, { timeout: 5000 });
+  assert(buddyRequests[buddyRequests.length - 1].messages.slice(-1)[0].text.indexOf('我想多知道一点') === 0, 'wonder "ask 小星" sends the wonder question as the child\'s message');
+  await studentPage.click('#view-buddy .back-btn');
+  await studentPage.waitForSelector('#daily-home.active');
+  await studentPage.click('#daily-home .back-btn');
+  await studentPage.waitForSelector('#view-home.active');
+  await studentPage.unroute('**/api/buddy');
+
   console.log('\n[10] Admin dashboard sees the student\'s progress + sessions across all 7 games');
   await adminPage.click('#home-admin .btn-primary');
   await adminPage.waitForSelector('#view-dashboard.active');
@@ -364,6 +411,9 @@ async function main() {
   await adminPage.waitForFunction(function() { return !document.querySelector('#dash-daily .dd-redeem'); }, { timeout: 3000 });
   var rk = Object.keys(store.progress['owen-uid'].daily_redeem)[0];
   assert(store.progress['owen-uid'].daily_redeem[rk].status === 'done', 'parent marking the reward as handed over writes status=done into the student\'s record');
+
+  var buddyDash = await adminPage.textContent('#dash-buddy');
+  assert(buddyDash.indexOf('为什么天空是蓝色的') !== -1, 'parent dashboard lists what the child asked 小星');
 
   console.log('\n[11] Hostile checks — student page calls the database directly, bypassing all app UI');
   var deniedWholeProgress = await studentPage.evaluate(function() {
