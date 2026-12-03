@@ -274,6 +274,75 @@ async function main() {
   await studentPage.click('#claw-summary >> text=HOME BASE');
   await studentPage.waitForSelector('#view-home.active');
 
+  console.log('\n[9b] Student does today\'s Daily Mission (每日任务): 3 subjects × 3 questions + wonder question');
+  await studentPage.click('#daily-entry');
+  await studentPage.waitForSelector('#daily-home.active');
+  assert((await studentPage.locator('#daily-missions .mission-card').count()) === 4, 'daily home shows 3 subject missions + 1 wonder card');
+  var subjectNames = ['科学', '数学', '华语'];
+  for (var sn = 0; sn < subjectNames.length; sn++) {
+    await studentPage.click('#daily-missions .mission-card:has-text("' + subjectNames[sn] + '")');
+    await studentPage.waitForSelector('#daily-quiz.active');
+    for (var dq = 0; dq < 3; dq++) {
+      var optCount = await studentPage.locator('#dq-opts .dq-opt').count();
+      assert(optCount === 4, subjectNames[sn] + ' Q' + (dq + 1) + ' has 4 options');
+      await studentPage.click('#dq-opts .dq-opt >> nth=' + dq % 4);
+      await studentPage.waitForSelector('#dq-feedback.show');
+      assert((await studentPage.textContent('#dq-feedback .fb-why')).length > 4, subjectNames[sn] + ' Q' + (dq + 1) + ' shows a "why" explanation');
+      await studentPage.click('#dq-feedback .dq-next');
+    }
+    if (sn < 2) await studentPage.waitForSelector('#daily-home.active');
+  }
+  await studentPage.waitForSelector('#daily-celebrate.active', { timeout: 3000 });
+  var owenProg = store.progress['owen-uid'];
+  var meta = owenProg.daily_meta;
+  var dayKeys = Object.keys(owenProg).filter(function(k) { return /^daily_\d{4}-\d{2}-\d{2}$/.test(k); });
+  assert(dayKeys.length === 1, 'exactly one daily_<date> record written (' + dayKeys.join(',') + ')');
+  var dayRec = owenProg[dayKeys[0]];
+  assert(dayRec.complete === true && dayRec.sci.done && dayRec.math.done && dayRec.chi.done, 'day record marked complete with all 3 subjects done');
+  var correctCount = ['sci', 'math', 'chi'].reduce(function(n, k) { return n + dayRec[k].ans.filter(Boolean).length; }, 0);
+  assert(meta.streak === 1 && meta.totalDays === 1 && meta.lastDone === dayKeys[0].slice(6), 'daily_meta: streak 1, totalDays 1, lastDone = today');
+  assert(meta.stars === correctCount + 3 + 3, 'stars = ' + correctCount + ' correct + 3 subject bonuses + 3 day bonus (stars=' + meta.stars + ')');
+  assert(meta.badges && meta.badges.b_d1, 'first-day badge awarded');
+  var wrongBank = ['sci', 'chi'].reduce(function(n, k) { return n + dayRec[k].qs.filter(function(q, i) { return q.qid && !dayRec[k].ans[i]; }).length; }, 0);
+  assert(Object.keys(meta.review || {}).length === wrongBank, 'every wrong bank question queued for spaced review (' + wrongBank + ')');
+  var dailySessions = Object.keys(store.sessions['owen-uid']).filter(function(k) { return String(store.sessions['owen-uid'][k].game).indexOf('daily-') === 0; });
+  assert(dailySessions.length === 3, 'one session logged per daily subject');
+
+  await studentPage.click('#daily-celebrate >> text=回到任务页');
+  await studentPage.waitForSelector('#daily-home.active');
+  await studentPage.click('#daily-missions .wonder-card');
+  await studentPage.waitForSelector('#daily-wonder.active');
+  await studentPage.click('#dw-reveal');
+  await studentPage.click('#dw-done');
+  await studentPage.waitForSelector('#daily-home.active');
+  assert(store.progress['owen-uid'].daily_meta.stars === meta.stars + 2 && store.progress['owen-uid'].daily_meta.wonderIdx === 1, 'wonder question gives +2 stars and advances to tomorrow\'s question');
+
+  await studentPage.click('#daily-home >> text=奖励商店');
+  await studentPage.waitForSelector('#daily-shop.active');
+  assert((await studentPage.locator('#shop-list .shop-item').count()) === 8, 'reward shop lists 8 rewards');
+  await studentPage.click('#daily-shop >> text=回到任务页');
+  await studentPage.click('#daily-home .back-btn');
+  await studentPage.waitForSelector('#view-home.active');
+  assert((await studentPage.textContent('#daily-entry')).indexOf('完成') !== -1, 'home entry card shows today as done');
+
+  // Redeem: top up stars directly in the backend (a parent could) and reload so the app picks it up
+  store.progress['owen-uid'].daily_meta.stars = 30;
+  await studentPage.reload();
+  await studentPage.waitForSelector('#view-home.active', { timeout: 10000 });
+  await studentPage.click('#daily-entry');
+  await studentPage.waitForSelector('#daily-home.active');
+  await studentPage.click('#daily-home >> text=奖励商店');
+  studentPage.once('dialog', function(d) { d.accept(); });
+  await studentPage.click('#shop-list .shop-item:has-text("游戏时间") .shop-btn');
+  await studentPage.waitForSelector('#daily-ticket.active');
+  var redeems = store.progress['owen-uid'].daily_redeem || {};
+  var rKeys = Object.keys(redeems);
+  assert(rKeys.length === 1 && redeems[rKeys[0]].status === 'pending' && store.progress['owen-uid'].daily_meta.stars === 5, 'redeeming a 25⭐ reward deducts stars and writes a pending daily_redeem entry');
+  await studentPage.click('#daily-ticket >> text=好的');
+  await studentPage.click('#daily-shop >> text=回到任务页');
+  await studentPage.click('#daily-home .back-btn');
+  await studentPage.waitForSelector('#view-home.active');
+
   console.log('\n[10] Admin dashboard sees the student\'s progress + sessions across all 7 games');
   await adminPage.click('#home-admin .btn-primary');
   await adminPage.waitForSelector('#view-dashboard.active');
@@ -287,6 +356,14 @@ async function main() {
     var gname = ['quest', 'recall', 'wall', 'handwrite', 'dictation', 'dino', 'claw'][gi];
     assert(sessText.includes(gname), 'dashboard session history shows a ' + gname + ' session');
   }
+
+  var dailyDash = await adminPage.textContent('#dash-daily');
+  assert(dailyDash.indexOf('Owen') !== -1 && dailyDash.indexOf('🔥 1') !== -1, 'dashboard daily-habit block shows Owen with a 1-day streak');
+  assert(sessText.includes('daily-sci') && sessText.includes('daily-math') && sessText.includes('daily-chi'), 'dashboard session history shows the daily subjects');
+  await adminPage.click('#dash-daily .dd-redeem button');
+  await adminPage.waitForFunction(function() { return !document.querySelector('#dash-daily .dd-redeem'); }, { timeout: 3000 });
+  var rk = Object.keys(store.progress['owen-uid'].daily_redeem)[0];
+  assert(store.progress['owen-uid'].daily_redeem[rk].status === 'done', 'parent marking the reward as handed over writes status=done into the student\'s record');
 
   console.log('\n[11] Hostile checks — student page calls the database directly, bypassing all app UI');
   var deniedWholeProgress = await studentPage.evaluate(function() {

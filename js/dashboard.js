@@ -2,7 +2,8 @@
 // Reads the admin-only whole-collection view of progress/ and sessions/
 // (see database.rules.json — only the ADMIN_EMAIL account can read these roots).
 
-import { S, loadDashboard } from './data.js';
+import { S, loadDashboard, adminSaveProgressPath } from './data.js';
+import { liveStreak, todayKey } from './daily.js';
 import { esc, fmtDate } from './utils.js';
 import { navTo } from './nav.js';
 
@@ -46,6 +47,8 @@ export function renderDashboard() {
     listEl.appendChild(row);
   }
 
+  renderDailyDashboard();
+
   var allSessions = [];
   for (var uid2 in sessions) {
     var profile2 = users[uid2] || {};
@@ -68,4 +71,80 @@ export function renderDashboard() {
     row2.innerHTML = '<span>' + esc(s2.name) + ' · ' + esc(s2.game) + '</span><span>' + s2.score + '/' + s2.total + ' · +' + s2.xpEarned + 'XP · ' + fmtDate(s2.ts) + '</span>';
     sessEl.appendChild(row2);
   }
+}
+
+// ── 每日任务 habit view for parents ─────────────────────────────────────────
+var WD = ['日', '一', '二', '三', '四', '五', '六'];
+var TOPIC_NAMES = {
+  placeValue: 'place value', addition: 'addition', subtraction: 'subtraction', timesTables: 'times tables',
+  multiply: 'multiplication', division: 'division', money: 'money', measurement: 'measurement', time: 'time',
+  fractionEquiv: 'fractions', fractionAdd: 'adding fractions', areaPerimeter: 'area & perimeter',
+  pattern: 'number patterns', wordProblem: 'word problems'
+};
+
+function shiftKey(k, n) {
+  var p = k.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + n);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function renderDailyDashboard() {
+  var el = document.getElementById('dash-daily');
+  if (!el) return;
+  var users = S.dashboard.users || {};
+  var progress = S.dashboard.progress || {};
+  var today = todayKey();
+  var html = '';
+  for (var uid in progress) {
+    var recs = progress[uid] || {};
+    var raw = recs.daily_meta;
+    if (!raw) continue;
+    var m = { streak: raw.streak || 0, lastDone: raw.lastDone || '', freezes: raw.freezes || 0 };
+    var profile = users[uid] || {};
+    var name = profile.displayName || profile.email || uid.slice(0, 6);
+
+    var days = '';
+    for (var i = 6; i >= 0; i--) {
+      var k = shiftKey(today, -i);
+      var d = recs['daily_' + k];
+      var p = k.split('-');
+      var dow = new Date(+p[0], +p[1] - 1, +p[2]).getDay();
+      var cls = '', mark = '';
+      if (d && d.complete) { cls = 'ok'; mark = '✓'; }
+      else if (d) {
+        var n = (d.sci && d.sci.done ? 1 : 0) + (d.math && d.math.done ? 1 : 0) + (d.chi && d.chi.done ? 1 : 0);
+        if (n) { cls = 'part'; mark = n + '/3'; }
+      }
+      days += '<div class="dd-day ' + cls + '">' + WD[dow] + '<div>' + mark + '</div></div>';
+    }
+
+    var weak = Object.keys(raw.weak || {}).sort(function(a, b) { return raw.weak[b] - raw.weak[a]; })
+      .slice(0, 3).map(function(t) { return TOPIC_NAMES[t] || t; });
+    var reviewCount = Object.keys(raw.review || {}).length;
+
+    var redeemHtml = '';
+    var red = recs.daily_redeem || {};
+    var rids = Object.keys(red).sort(function(a, b) { return red[b].ts - red[a].ts; });
+    for (var r = 0; r < rids.length; r++) {
+      var x = red[rids[r]];
+      if (x.status === 'done') continue;
+      redeemHtml += '<div class="dd-redeem"><span>🎁 ' + esc(x.icon || '') + ' ' + esc(x.name) + ' · ' + x.cost + '⭐ · ' + fmtDate(x.ts) + '</span>' +
+        '<button onclick="markRedeemed(\'' + uid + '\',\'' + rids[r] + '\')">✅ 已兑现</button></div>';
+    }
+
+    html += '<div class="dd-card"><div class="dd-top"><span>' + esc(name) + '</span>' +
+      '<span class="dd-nums">🔥 ' + liveStreak(m) + ' · ⭐ ' + (raw.stars || 0) + ' · 📅 ' + (raw.totalDays || 0) + ' 天</span></div>' +
+      '<div class="dd-days">' + days + '</div>' +
+      '<div class="dd-meta">最长连续 ' + (raw.best || 0) + ' 天 · 一共赚过 ' + (raw.earned || 0) + '⭐ · 待复习题 ' + reviewCount +
+      (weak.length ? '<br>数学需要多练：' + esc(weak.join('、')) : '') + '</div>' +
+      redeemHtml + '</div>';
+  }
+  el.innerHTML = html || '<div class="session-row"><span>还没有人开始每日任务。</span></div>';
+}
+
+export function markRedeemed(uid, rid) {
+  adminSaveProgressPath(uid, 'daily_redeem/' + rid + '/status', 'done').then(function() {
+    var recs = S.dashboard.progress[uid];
+    if (recs && recs.daily_redeem && recs.daily_redeem[rid]) recs.daily_redeem[rid].status = 'done';
+    renderDailyDashboard();
+  });
 }

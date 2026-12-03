@@ -128,6 +128,21 @@ export function saveProgressRecord(setId, game, record) {
   return set(ref(fbDb, 'progress/' + S.uid + '/' + key), record);
 }
 
+// Writes one leaf/sub-node under the current user's progress tree, e.g.
+// 'daily_redeem/<id>' — used where the parent (admin) may also write a
+// sibling field of the same record, so neither side ever overwrites the
+// other's change by re-saving a whole stale record.
+export function saveProgressPath(subpath, val) {
+  if (!S.uid) return Promise.resolve();
+  return set(ref(fbDb, 'progress/' + S.uid + '/' + subpath), val);
+}
+
+// Admin-only (enforced by database.rules.json): write one field under a
+// specific student's progress tree, e.g. marking a reward as handed over.
+export function adminSaveProgressPath(uid, subpath, val) {
+  return set(ref(fbDb, 'progress/' + uid + '/' + subpath), val);
+}
+
 // ── session history log (append-only) ───────────────────────────────────────
 export function logSession(entry) {
   if (!S.uid) return Promise.resolve();

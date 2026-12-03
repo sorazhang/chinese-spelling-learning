@@ -26,7 +26,9 @@ js/
   auth.js              -- login/signup/reset-password forms
   nav.js               -- view routing, role-based UI toggling (applyRoleUI), game grid
   quest.js             -- 汉字 QUEST game (reference implementation — copy this pattern for the rest)
-  dashboard.js          -- admin view: student XP + session history
+  daily.js             -- 每日任务 Daily Mission: daily Science/Maths/华语 Q&A habit, streaks, stars, reward shop (§12)
+  daily-content.js     -- Daily Mission question banks, maths generators, rewards, badges (pure data, no DOM)
+  dashboard.js          -- admin view: student XP + daily-habit block + session history
   app.js               -- ENTRY POINT / composition root (see §3)
 database.rules.json    -- Firebase Realtime Database security rules (source of truth, paste into console)
 test/
@@ -229,6 +231,32 @@ point the "Superseded" section below can go too. Each port follows the
 same pattern as `quest.js`: read vocab from `S.vocabSets`, save progress
 via `saveProgressRecord`, log a session via `logSession`, expose its
 handlers in `app.js`.
+
+## 12. Daily Mission (每日任务)
+
+A separate habit loop beside the vocab games, reached from the gold card at
+the top of the student home screen. Every day: 3 Science + 3 Maths + 3 华语
+multiple-choice questions (Singapore P3 syllabus level), each followed by a
+one-line "why", plus one open-ended 好奇心 question to talk over with a
+parent. Stars earned are spent in a reward shop on real-life rewards.
+
+Storage reuses the owner-or-admin `progress/{uid}` subtree, so it needed no
+rules change and `test/rules.mjs` already covers it:
+
+```
+progress/{uid}/daily_meta          -- stars, streak, totalDays, freezes, badges,
+                                       seen/review (spaced repetition), weak (maths topics)
+progress/{uid}/daily_<YYYY-MM-DD>  -- that day's chosen questions + answers (reload resumes)
+progress/{uid}/daily_redeem/{id}   -- reward requests; parent writes only .status
+```
+
+`daily_redeem` entries are written one path at a time (`saveProgressPath` /
+`adminSaveProgressPath` in `data.js`) because both the student and the
+parent write to them — re-saving a whole stale record from either side would
+otherwise undo the other's change. Dates are the device's local date.
+
+Content lives in `js/daily-content.js`. Bank question ids are stored in the
+review queue, so never renumber or reuse one — append new ids instead.
 
 ---
 

@@ -129,3 +129,16 @@ lives only in chat history — if it's not here, treat it as not tracked.
   - [x] Existing progress under `c4` (already-earned XP, session history) is untouched — only the vocab content changes, not the set id or any student's saved data
 - **Notes:** This is *not* the no-code authoring UI F-011 originally asked for — updating the word list still means editing `DEFAULT_VOCAB_SETS` in code and pushing. What it solves is the other half: getting an already-edited set into the *live* database without needing separate Firebase console access, which is the part that would otherwise block every single week's homework update. F-011 is still open for the actual authoring-without-code-edits + multi-set-picker UI.
 - **Update (听写十四):** Content refreshed a second time using this same mechanism — `c4` now holds 真和假/快和慢/甜和苦/圆圆的眼睛/灰色的毛/肚子饿/胖胖的身体/短短的尾巴/咬了一口/躺在床上 plus two sentences (哥哥…, 兔子…), replacing 听写十三. Confirms the sync mechanism works for repeat weekly updates, not just the first one.
+
+### F-018 · 每日任务 Daily Mission — P3 Science / Maths / 华语 daily habit + rewards
+- **Status:** Done — `js/daily.js` + `js/daily-content.js`
+- **Acceptance:**
+  - [x] Each day: 3 Science + 3 Maths + 3 华语 multiple-choice questions with a "why" explanation after every answer, plus one open-ended 好奇心 question to discuss with a parent
+  - [x] Content follows the Singapore MOE P3 syllabuses (Science/Maths in English as taught in school); one 华语 question per day comes from this week's 听写 vocab set
+  - [x] Wrong bank questions come back via spaced review (1 → 3 → 7 → 14 days); weak maths topics are picked more often; maths is generated so it never runs out
+  - [x] Stars per correct answer + subject/day/wonder bonuses; streak with 🧊 rest cards (earned every 7 days, max 2); a growth tree by total days; 11 badges
+  - [x] Reward shop (parent-editable list in `REWARDS`); redeeming shows a ticket and the parent marks it handed over from the dashboard
+  - [x] Dashboard shows each student's streak, stars, last 7 days, weak maths topics and pending rewards
+  - [x] No `database.rules.json` change needed — everything lives under the existing `progress/{uid}` subtree
+- **Notes:** To add questions, append to `SCIENCE`/`CHINESE`/`WONDERS` with NEW ids (never reuse an id — they're keys in the review queue). To change rewards or their star prices, edit `REWARDS`. Possible follow-ups: parent-editable rewards from the UI, a P4 content bank once the school year rolls over.
+

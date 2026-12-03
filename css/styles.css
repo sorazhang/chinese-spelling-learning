@@ -297,3 +297,143 @@ body{min-height:100vh;background:radial-gradient(ellipse at 25% 15%,#0b1d30,#050
 .dash-xp{font-family:'Orbitron',monospace;font-size:14px;color:#00f5ff}
 .session-row{display:flex;justify-content:space-between;font-size:11px;color:#44667a;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .session-row:last-child{border-bottom:none}
+
+/* ── 每日任务 DAILY MISSION ── */
+.daily-entry{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:18px;border-radius:18px;cursor:pointer;background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,68,170,.08));border:1.5px solid rgba(255,215,0,.55);box-shadow:0 0 22px rgba(255,215,0,.12);animation:pulseGold 2.6s ease-in-out infinite}
+.daily-entry.de-done{animation:none;border-color:rgba(0,255,136,.45);background:rgba(0,255,136,.06);box-shadow:none}
+.daily-entry:active{transform:scale(.98)}
+@keyframes pulseGold{0%,100%{box-shadow:0 0 14px rgba(255,215,0,.1)}50%{box-shadow:0 0 28px rgba(255,215,0,.3)}}
+.de-tree{font-size:38px;line-height:1}
+.de-main{flex:1;min-width:0}
+.de-title{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:#ffd700;letter-spacing:1px}
+.de-status{font-size:14px;color:#e8f0f6;margin-top:4px}
+.de-stats{font-size:13px;color:#ffd700;text-align:right;line-height:1.6;white-space:nowrap}
+
+.daily-greet{font-size:20px;font-weight:600;color:#fff;text-align:center}
+.daily-date{font-size:12px;color:#44667a;text-align:center;letter-spacing:2px;margin:4px 0 14px}
+.daily-tree{text-align:center;padding:14px;border-radius:18px;background:radial-gradient(circle at 50% 30%,rgba(34,255,170,.12),rgba(255,255,255,.02) 70%);border:1px solid rgba(34,255,170,.2);margin-bottom:14px}
+.tree-icon{font-size:64px;line-height:1.1;animation:pop .6s ease}
+.tree-name{font-size:14px;color:#22ffaa;margin-top:6px;font-weight:600}
+.tree-next{font-size:12px;color:#8aa6b8;margin-top:4px}
+.tree-next b{color:#ffd700}
+.daily-stats{gap:6px;margin-bottom:12px}
+.daily-stats .stat{padding:10px 2px}
+.daily-stats .stat-num{font-size:16px}
+.daily-stats .stat-lbl{letter-spacing:0;font-size:10px}
+.daily-week{display:flex;justify-content:space-between;gap:4px;margin-bottom:18px}
+.wk-day{flex:1;text-align:center}
+.wk-lbl{font-size:10px;color:#44667a;margin-bottom:4px}
+.wk-dot{height:28px;line-height:26px;border-radius:50%;width:28px;margin:0 auto;border:1px solid rgba(255,255,255,.1);font-size:13px;color:#44667a}
+.wk-done .wk-dot{background:rgba(0,255,136,.18);border-color:#00ff88;color:#00ff88}
+.wk-today .wk-dot{border-color:#ffd700;color:#ffd700;box-shadow:0 0 8px rgba(255,215,0,.4)}
+.wk-miss .wk-dot{opacity:.4}
+
+.mission-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;margin-bottom:10px;cursor:pointer;background:rgba(255,255,255,.03);border:1.5px solid var(--c);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.mission-card:active{transform:scale(.98)}
+.mission-card.mc-done{opacity:.7;border-style:dashed}
+.mc-icon{font-size:28px}
+.mc-body{flex:1;min-width:0}
+.mc-name{font-size:16px;font-weight:600;color:var(--c)}
+.mc-name span{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;color:#44667a;margin-left:4px}
+.mc-topic{font-size:11px;color:#8aa6b8;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-badge{font-family:'Orbitron',monospace;font-size:11px;padding:5px 9px;border-radius:10px;border:1px solid rgba(255,255,255,.15);color:#cce0ee;white-space:nowrap}
+.mc-go{border-color:var(--c);color:var(--c)}
+.mc-ok{border-color:#00ff88;color:#00ff88}
+.daily-today-note{text-align:center;font-size:12px;color:#8aa6b8;margin:10px 0 16px;line-height:1.6}
+.daily-today-note b{color:#ffd700}
+.daily-shop-btn{border-color:#ffd700;color:#ffd700;background:rgba(255,215,0,.07);letter-spacing:2px}
+
+.dq-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dq-subj{font-size:15px;font-weight:600;color:var(--c)}
+.dq-count{font-family:'Orbitron',monospace;font-size:12px;color:#44667a}
+.dq-dots{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.dq-card{background:rgba(255,255,255,.03);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:18px;padding:20px 18px 14px;margin-bottom:14px;text-align:center}
+.dq-topic{font-size:10px;letter-spacing:2px;color:#44667a;margin-bottom:10px;text-transform:uppercase}
+#dq-text{font-size:18px;line-height:1.5;color:#fff;font-weight:600}
+#dq-text.dq-zh{font-size:22px;font-family:serif;letter-spacing:1px}
+.dq-speak{margin-top:12px;background:transparent;border:1px solid rgba(255,255,255,.15);color:#8aa6b8;border-radius:14px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit}
+.dq-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;margin-bottom:9px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:#e0ecf4;font-size:15px;cursor:pointer;font-family:inherit;line-height:1.35;transition:all .2s}
+.dq-opt:active{transform:scale(.98)}
+.dq-letter{flex-shrink:0;width:26px;height:26px;line-height:24px;text-align:center;border-radius:50%;border:1px solid rgba(255,255,255,.2);font-family:'Orbitron',monospace;font-size:11px;color:#8aa6b8}
+.dq-opt.correct{border-color:#00ff88;background:rgba(0,255,136,.12);color:#00ff88;animation:pop .4s ease}
+.dq-opt.wrong{border-color:#ff4466;background:rgba(255,68,102,.1);color:#ff4466;animation:shake .35s ease}
+.dq-opt.dim{pointer-events:none}
+.dq-opt.dim:not(.correct):not(.wrong){opacity:.4}
+.dq-feedback{display:none;padding:14px;border-radius:16px;margin-top:6px;animation:slideIn .3s ease}
+.dq-feedback.show{display:block}
+.dq-feedback.fb-ok{background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.3)}
+.dq-feedback.fb-no{background:rgba(255,170,0,.06);border:1px solid rgba(255,170,0,.3)}
+.fb-title{font-size:17px;font-weight:700;margin-bottom:8px}
+.fb-ok .fb-title{color:#00ff88}
+.fb-no .fb-title{color:#ffaa00}
+.fb-why{font-size:14px;color:#d6e4ee;line-height:1.6}
+.fb-again{font-size:12px;color:#8aa6b8;margin-top:8px}
+.dq-next{margin:14px 0 0;letter-spacing:2px}
+
+.rv-item{padding:12px 14px;border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.rv-ok{border-left:3px solid #00ff88}
+.rv-no{border-left:3px solid #ff4466}
+.rv-q{font-size:14px;color:#fff;line-height:1.5}
+.rv-a{font-size:13px;color:#00ff88;margin-top:6px}
+.rv-why{font-size:12px;color:#8aa6b8;margin-top:4px;line-height:1.5}
+
+.celebrate{text-align:center}
+.cel-burst{font-size:72px;animation:pop .6s ease}
+.cel-title{font-size:26px;font-weight:700;color:#ffd700;margin-top:6px}
+.cel-sub{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:5px;color:#44667a;margin:4px 0 14px}
+.cel-score{font-family:'Orbitron',monospace;font-size:44px;font-weight:900;color:#00ff88}
+.cel-stars{font-size:14px;color:#cce0ee;margin:6px 0 16px}
+.cel-stars b{color:#ffd700}
+.cel-row{display:flex;gap:10px;margin-bottom:14px}
+.cel-row>div{flex:1;padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:24px}
+.cel-row b{display:block;font-family:'Orbitron',monospace;font-size:20px;color:#fff;margin-top:4px}
+.cel-row span{display:block;font-size:11px;color:#8aa6b8;margin-top:2px}
+.cel-note{font-size:13px;color:#cce0ee;background:rgba(0,245,255,.05);border:1px solid rgba(0,245,255,.2);border-radius:12px;padding:10px;margin-bottom:10px}
+.cel-badge{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;border-radius:14px;background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.5);margin-bottom:10px;animation:pop .5s ease;color:#ffd700;font-size:14px}
+.cel-badge span{font-size:36px}
+
+.dw-card{text-align:center;padding:24px 18px;border-radius:20px;background:radial-gradient(circle at 50% 0%,rgba(255,68,170,.14),rgba(255,255,255,.02) 70%);border:1px solid rgba(255,68,170,.35);margin-bottom:16px}
+.dw-q{font-size:24px;font-weight:700;color:#fff;line-height:1.4}
+.dw-en{font-size:13px;color:#8aa6b8;margin-top:6px}
+.dw-think{font-size:13px;color:#ff88cc;margin-top:14px}
+.dw-ans{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);margin-bottom:12px;font-size:15px;line-height:1.7;color:#e0ecf4;animation:slideIn .3s ease}
+.dw-talk{border-color:rgba(255,215,0,.35);background:rgba(255,215,0,.05)}
+.dw-lbl{font-size:11px;color:#8aa6b8;letter-spacing:2px;margin-bottom:6px}
+
+.shop-lifetime{font-size:11px;color:#8a7a3a;margin-top:6px}
+.shop-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shop-item{padding:14px 10px;border-radius:16px;text-align:center;background:rgba(255,215,0,.05);border:1px solid rgba(255,215,0,.35)}
+.shop-item.locked{background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.08)}
+.shop-icon{font-size:32px}
+.shop-name{font-size:13px;color:#e0ecf4;margin:6px 0 10px;min-height:34px;line-height:1.3}
+.shop-btn{width:100%;padding:8px 4px;border-radius:10px;border:1px solid #ffd700;background:rgba(255,215,0,.12);color:#ffd700;font-size:12px;cursor:pointer;font-family:inherit;font-weight:600}
+.shop-btn:disabled{border-color:rgba(255,255,255,.1);background:transparent;color:#44667a;cursor:default}
+.hist-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#cce0ee;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.h-done{color:#00ff88;white-space:nowrap}
+.h-wait{color:#ffaa00;white-space:nowrap}
+.hist-empty{font-size:12px;color:#44667a;text-align:center}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.badge{text-align:center;padding:10px 2px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);opacity:.5}
+.badge.got{opacity:1;background:rgba(255,215,0,.06);border-color:rgba(255,215,0,.4)}
+.badge-icon{font-size:26px}
+.badge-name{font-size:10px;color:#cce0ee;margin-top:4px;line-height:1.3}
+
+.ticket{text-align:center;padding:24px 18px;margin:30px 0 20px;border-radius:20px;border:2px dashed #ffd700;background:rgba(255,215,0,.06);animation:pop .5s ease}
+.ticket-top{font-family:'Orbitron',monospace;font-size:11px;letter-spacing:3px;color:#ffd700}
+.ticket-icon{font-size:72px;margin:14px 0 6px}
+.ticket-name{font-size:22px;font-weight:700;color:#fff}
+.ticket-who{font-size:12px;color:#8aa6b8;margin-top:8px}
+.ticket-foot{font-size:15px;color:#ffd700;margin-top:14px}
+
+/* dashboard: daily habit block */
+.dd-card{padding:12px 14px;background:rgba(255,215,0,.03);border:1px solid rgba(255,215,0,.2);border-radius:12px;margin-bottom:8px}
+.dd-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#cce0ee}
+.dd-nums{font-size:12px;color:#ffd700}
+.dd-days{display:flex;gap:4px;margin:10px 0 4px}
+.dd-day{flex:1;text-align:center;font-size:10px;color:#44667a}
+.dd-day div{height:20px;line-height:20px;border-radius:6px;background:rgba(255,255,255,.04);margin-top:3px;font-size:11px}
+.dd-day.ok div{background:rgba(0,255,136,.18);color:#00ff88}
+.dd-day.part div{background:rgba(255,170,0,.15);color:#ffaa00}
+.dd-meta{font-size:11px;color:#8aa6b8;margin-top:6px;line-height:1.6}
+.dd-redeem{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#cce0ee;padding:6px 0;border-top:1px solid rgba(255,255,255,.05)}
+.dd-redeem button{padding:4px 10px;border-radius:8px;border:1px solid #00ff88;background:rgba(0,255,136,.1);color:#00ff88;font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap}

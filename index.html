@@ -37,6 +37,8 @@
   <div class="sub" id="home-sub"></div>
 
   <div id="home-student">
+    <div id="daily-entry" class="daily-entry" onclick="enterDaily()"></div>
+    <div class="sub" style="margin:4px 0 12px">VOCAB GAMES</div>
     <div class="game-grid" id="game-grid"></div>
     <button class="fly-btn" onclick="navTo('space-hub');enterSpaceHub()">🚀 OR FLY THERE INSTEAD</button>
   </div>
@@ -523,6 +525,86 @@
 
 </div>
 
+<!-- DAILY MISSION (每日任务) -->
+<div id="view-daily" class="view">
+
+  <div id="daily-home" class="screen active">
+    <div class="back-btn" onclick="dailyBackToApp()">
+      <span class="back-arrow">←</span>
+      <span class="back-label" style="color:#ffd700">每日任务 DAILY MISSION</span>
+    </div>
+    <div class="daily-greet" id="daily-greet"></div>
+    <div class="daily-date" id="daily-date"></div>
+    <div class="daily-tree" id="daily-tree"></div>
+    <div class="stat-row daily-stats" id="daily-stats"></div>
+    <div class="daily-week" id="daily-week"></div>
+    <div class="sub" style="margin:6px 0 10px">TODAY'S MISSIONS · 今日任务</div>
+    <div id="daily-missions"></div>
+    <div class="daily-today-note" id="daily-today-note"></div>
+    <button class="btn-primary daily-shop-btn" onclick="openShop()">🎁 奖励商店 &amp; 徽章</button>
+  </div>
+
+  <div id="daily-quiz" class="screen">
+    <div class="back-btn" onclick="dailyHome()">
+      <span class="back-arrow">←</span>
+      <span class="back-label" style="color:#44667a">暂停 · 回到任务</span>
+    </div>
+    <div class="dq-head" id="dq-head"></div>
+    <div id="dq-dots" class="dq-dots"></div>
+    <div class="dq-card">
+      <div class="dq-topic" id="dq-topic"></div>
+      <div id="dq-text"></div>
+      <button class="dq-speak" onclick="speakDaily()">🔊 读给我听</button>
+    </div>
+    <div id="dq-opts"></div>
+    <div id="dq-feedback" class="dq-feedback"></div>
+  </div>
+
+  <div id="daily-review" class="screen"><div id="daily-review-body"></div></div>
+
+  <div id="daily-celebrate" class="screen"><div id="daily-celebrate-body" class="celebrate"></div></div>
+
+  <div id="daily-wonder" class="screen">
+    <div class="back-btn" onclick="dailyHome()">
+      <span class="back-arrow">←</span>
+      <span class="back-label" style="color:#ff44aa">💡 好奇心问题 WONDER</span>
+    </div>
+    <div class="dw-card">
+      <div class="dw-q" id="dw-q"></div>
+      <div class="dw-en" id="dw-en"></div>
+      <div class="dw-think">🤔 先自己猜一猜，说出你的想法！</div>
+    </div>
+    <button class="btn-primary" id="dw-reveal" onclick="revealWonder()" style="border-color:#ff44aa;color:#ff44aa;background:rgba(255,68,170,.08)">👀 看看答案</button>
+    <div id="dw-answer" style="display:none">
+      <div class="dw-ans"><div class="dw-lbl">原来是这样</div><div id="dw-a"></div></div>
+      <div class="dw-ans dw-talk"><div class="dw-lbl">👨‍👩‍👦 和爸爸妈妈聊一聊</div><div id="dw-talk"></div></div>
+      <button class="btn-primary" id="dw-done" onclick="finishWonder()">✅ 我们聊过了！+2⭐</button>
+      <div id="dw-done-note" class="daily-today-note" style="display:none">今天已经完成啦，明天还有新问题！</div>
+    </div>
+  </div>
+
+  <div id="daily-shop" class="screen">
+    <div class="back-btn" onclick="dailyHome()">
+      <span class="back-arrow">←</span>
+      <span class="back-label" style="color:#ffd700">🎁 奖励商店 REWARDS</span>
+    </div>
+    <div class="xp-panel" style="border-color:rgba(255,215,0,.35);background:rgba(255,215,0,.05)">
+      <div style="font-size:10px;color:#8a7a3a;letter-spacing:4px;margin-bottom:6px">我的星星</div>
+      <div class="xp-val" style="color:#ffd700"><span id="shop-stars">0</span> ⭐</div>
+      <div class="shop-lifetime" id="shop-lifetime"></div>
+    </div>
+    <div id="shop-list" class="shop-list"></div>
+    <div class="sub" style="margin:18px 0 10px">兑换记录</div>
+    <div id="shop-history"></div>
+    <div class="sub" style="margin:18px 0 10px">我的徽章 BADGES</div>
+    <div id="shop-badges" class="badges"></div>
+    <button class="btn-secondary" style="margin-top:16px" onclick="dailyHome()">← 回到任务页</button>
+  </div>
+
+  <div id="daily-ticket" class="screen"><div id="ticket-body"></div></div>
+
+</div>
+
 <!-- DASHBOARD (admin) -->
 <div id="view-dashboard" class="view">
   <div class="back-btn" onclick="dashboardBackToApp()">
@@ -530,6 +612,8 @@
     <span class="back-label" style="color:#00f5ff">STUDENT PROGRESS</span>
   </div>
   <div id="dash-list"></div>
+  <div class="sub" style="text-align:left;letter-spacing:2px;margin:18px 0 8px">每日任务 DAILY HABIT</div>
+  <div id="dash-daily"></div>
   <div class="sub" style="text-align:left;letter-spacing:2px;margin:18px 0 8px">RECENT SESSIONS</div>
   <div id="dash-sessions"></div>
 </div>

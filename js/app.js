@@ -33,7 +33,11 @@ import {
   enterClaw, clawBackToApp, startClawRound, startListening, clawSelfGrade,
   nextClawRound, initCanvas as initClawCanvas
 } from './claw.js';
-import { enterDashboard, dashboardBackToApp } from './dashboard.js';
+import { enterDashboard, dashboardBackToApp, markRedeemed } from './dashboard.js';
+import {
+  enterDaily, dailyBackToApp, dailyHome, startSubject, answerDaily, nextDaily,
+  openWonder, revealWonder, finishWonder, openShop, redeemReward, speakDaily, refreshDailyEntry
+} from './daily.js';
 
 function togglePinyin() {
   S.pinyinOn = !S.pinyinOn;
@@ -91,6 +95,7 @@ function onSignedIn(user) {
     return loadProgress();
   }).then(function() {
     buildGameGrid();
+    refreshDailyEntry();
     applyRoleUI();
     navTo('home');
   });
@@ -126,7 +131,22 @@ Object.assign(window, {
   showScreen: showScreen,
   enterDashboard: enterDashboard,
   dashboardBackToApp: dashboardBackToApp,
+  markRedeemed: markRedeemed,
   syncVocab: syncVocab,
+
+  // Daily Mission (每日任务)
+  enterDaily: enterDaily,
+  dailyBackToApp: dailyBackToApp,
+  dailyHome: dailyHome,
+  startSubject: startSubject,
+  answerDaily: answerDaily,
+  nextDaily: nextDaily,
+  openWonder: openWonder,
+  revealWonder: revealWonder,
+  finishWonder: finishWonder,
+  openShop: openShop,
+  redeemReward: redeemReward,
+  speakDaily: speakDaily,
 
   // Quest
   enter_quest: enterQuest,
